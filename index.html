@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Лабораторна робота №6: Clipboard API та Geolocation API у блозі Сергія">
+    <meta name="keywords" content="електротехніка, автомеханіка, гітара, HTML, Clipboard API, Geolocation API, JavaScript">
+    <meta name="author" content="Сергій">
+    <title>Лабораторна робота №6 — Блог Сергія</title>
+    <!-- Підключення стилів -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайту -->
+    <header>
+        <h1>Мій блог: Електротехніка, авто та хобі</h1>
+        <p>Вітаю у моєму персональному блозі! Тут я публікую замітки про навчання, техніку та власні проєкти.</p>
+        
+        <!-- Внутрішня навігація по сторінці -->
+        <nav>
+            <ul>
+                <li><a href="#about">Про автора</a></li>
+                <li><a href="#hobbies">Мої захоплення та проєкти</a></li>
+                <li><a href="#workflow">Етапи діагностики електроланцюга</a></li>
+                <li><a href="#media">Мультимедіа</a></li>
+                <li><a href="#web-api">Web API</a></li>
+                <li><a href="#quote-section">Улюблена цитата</a></li>
+                <li><a href="#resources">Корисні джерела</a></li>
+                <li><a href="register.html"><strong>Реєстрація</strong></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+
+        <!-- Про автора -->
+        <section id="about">
+            <h2>Про автора та спеціальність</h2>
+            <p>
+                Мене звати Сергій. Я вивчаю <strong>електротехніку</strong> — напрям, де точність і розуміння фізичних законів мають першочергове значення. 
+                Мені подобається розбиратися, як працюють <em>складні електричні схеми</em> та відновлювати працездатність приладів.
+            </p>
+        </section>
+
+        <!-- Мої захоплення -->
+        <section id="hobbies">
+            <h2>Мої головні захоплення</h2>
+            <p>У вільний від навчання час я приділяю увагу кільком улюбленим справам:</p>
+
+            <ul>
+                <li>
+                    <b>Ремонт та обслуговування автомобілів:</b>
+                    <ul>
+                        <li>Комп'ютерна діагностика помилок блоку керування (ECU)</li>
+                        <li>Пошук обривів та відновлення бортової проводки</li>
+                        <li>Встановлення додаткового освітлення та датчиків</li>
+                    </ul>
+                </li>
+                <li>
+                    <b>Гра на гітарі:</b>
+                    <ul>
+                        <li>Акустичні композиції та перебори</li>
+                        <li>Вивчення теорії побудови акордів</li>
+                    </ul>
+                </li>
+                <li><b>Створення речей своїми руками:</b> проєктування корисних саморобок для майстерні.</li>
+            </ul>
+        </section>
+
+        <!-- Нумерований список -->
+        <section id="workflow">
+            <h2>Базовий алгоритм пошуку несправності в автопроводці</h2>
+            <p>Під час діагностики електроланцюга в автомобілі важливо діяти послідовно:</p>
+
+            <ol>
+                <li>Візуально перевірити цілісність запобіжників та надійність клем.</li>
+                <li>Під'єднати мультиметр та перевірити наявність напруги живлення на ділянці.</li>
+                <li>Виміряти опір ланцюга для виявлення короткого замикання або обриву.</li>
+                <li>Перевірити надійність контакту з масою автомобіля.</li>
+            </ol>
+        </section>
+
+        <!-- Мультимедіа та кнопки керування -->
+        <section id="media">
+            <h2>Мультимедіа проєкту</h2>
+            <p>Демонстрація відео- та аудіоматеріалів з можливістю керування через JavaScript:</p>
+
+            <div class="media-container">
+                <h3>Відеопрезентація</h3>
+                <video controls width="400" poster="https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    Ваш браузер не підтримує відео.
+                </video>
+                <div class="media-controls">
+                    <button id="playVideo">Play</button>
+                    <button id="pauseVideo">Pause</button>
+                    <button id="muteVideo">Mute</button>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <h3>Аудіосупровід</h3>
+                <audio controls>
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    Ваш браузер не підтримує аудіо.
+                </audio>
+                <div class="media-controls">
+                    <button id="playAudio">Play</button>
+                    <button id="pauseAudio">Pause</button>
+                    <button id="muteAudio">Mute</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Нова секція: Clipboard API та Geolocation API -->
+        <section id="web-api">
+            <h2>Інтерактивні браузерні API</h2>
+            <p>Робота з буфером обміну (Clipboard API) та визначенням координат (Geolocation API):</p>
+
+            <!-- 1. Clipboard API -->
+            <div class="api-container">
+                <h3>Копіювання тексту (Clipboard API)</h3>
+                <div class="clipboard-group">
+                    <input type="text" id="textToCopy" value="Текст для копіювання">
+                    <button id="copyButton">Копіювати</button>
+                </div>
+            </div>
+
+            <!-- 2. Geolocation API -->
+            <div class="api-container">
+                <h3>Визначення геолокації (Geolocation API)</h3>
+                <button id="geoButton">Визначити геолокацію</button>
+                <p id="geoOutput">Ваша геолокація: </p>
+            </div>
+        </section>
+
+        <!-- Цитата та переноси рядків -->
+        <section id="quote-section">
+            <h2>Думка про майстерність</h2>
+            <p>У технічних дисциплінах та ремеслі мене надихає такий вислів:</p>
+
+            <blockquote>
+                «Теорія без практики — мертва, а практика без теорії — сліпа.»
+            </blockquote>
+
+            <p>
+                Коли працюєш із паяльником або перебираєш двигун, завжди пам'ятай:<br>
+                <em>Сім разів відміряй — один раз відріж.</em><br>
+                Поспіх у роботі з електрикою нерідко коштує спаленого обладнання.
+            </p>
+        </section>
+
+        <!-- Зовнішні посилання -->
+        <section id="resources">
+            <h3>Корисні ресурси та література</h3>
+            <p>Матеріали, які стануть у пригоді для вивчення електротехніки та веброзробки:</p>
+
+            <ul>
+                <li>Довідник з HTML та вебтехнологій: <a href="https://developer.mozilla.org/uk/docs/Web/HTML" target="_blank" rel="noopener noreferrer">MDN Web Docs українською</a></li>
+                <li>Освітній портал з фізики та електротехніки: <a href="https://uk.wikipedia.org/wiki/Електротехніка" target="_blank" rel="noopener noreferrer">Стаття про електротехніку у Вікіпедії</a></li>
+            </ul>
+        </section>
+
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Блог Сергія. Лабораторна робота №6.</p>
+        <p><a href="#about">Повернутися нагору до опису</a></p>
+    </footer>
+
+    <!-- Підключення JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

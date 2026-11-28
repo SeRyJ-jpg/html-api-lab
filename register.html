@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Сторінка реєстрації нового користувача">
+    <meta name="author" content="Сергій">
+    <title>Реєстрація користувача</title>
+    <!-- Підключення стилів -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сторінки реєстрації з навігацією назад -->
+    <header>
+        <nav>
+            <p><a href="index.html">&larr; Повернутися на головну сторінку</a></p>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <h2>Реєстрація користувача</h2>
+        <p>Будь ласка, заповніть поля форми нижче, щоб створити обліковий запис у нашому блозі.</p>
+
+        <form action="#" method="post">
+            <div>
+                <label for="username">Ім'я користувача:</label><br>
+                <input type="text" id="username" name="username" placeholder="Введіть ваше ім'я" required>
+            </div>
+            <br>
+
+            <div>
+                <label for="email">Електронна пошта:</label><br>
+                <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+            </div>
+            <br>
+
+            <div>
+                <label for="password">Пароль:</label><br>
+                <input type="password" id="password" name="password" placeholder="Введіть надійний пароль" required>
+            </div>
+            <br>
+
+            <div>
+                <label for="country">Країна:</label><br>
+                <select id="country" name="country" required>
+                    <option value="" disabled selected>-- Оберіть вашу країну --</option>
+                    <option value="ua">Україна</option>
+                    <option value="pl">Польща</option>
+                    <option value="de">Німеччина</option>
+                    <option value="other">Інша країна</option>
+                </select>
+            </div>
+            <br>
+
+            <div>
+                <button type="submit">Зареєструватися</button>
+            </div>
+        </form>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Блог Сергія. Всі права захищено.</p>
+    </footer>
+
+</body>
+</html>
